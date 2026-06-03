@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🌱 成长坐标 - 3-18岁育儿导航</title>
+<meta name="description" content="不跟风，不焦虑。分阶段育儿指南。">
+<meta name="theme-color" content="#1a73e8">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+  /* ===== Comic Reset ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans SC', 'PingFang SC', sans-serif;
+    background: #fff9e6;
+    color: #1a1a1a;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Halftone BG */
+  .halftone {
+    background-image: radial-gradient(rgba(0,0,0,.06) 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+
+  /* ===== COMIC HEADER ===== */
+  .comic-header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    background: linear-gradient(135deg, #ff6b35 0%, #f7c59f 50%, #ffeb3b 100%);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid #1a1a1a;
+  }
+  .comic-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(0,0,0,.08) 1px, transparent 1px);
+    background-size: 6px 6px;
+  }
+  /* Comic burst */
+  .burst {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .burst svg {
+    width: 120px; height: 120px;
+    filter: drop-shadow(4px 4px 0 rgba(0,0,0,.2));
+  }
+  .burst-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    line-height: 1;
+  }
+  .comic-header h1 {
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-shadow: 4px 4px 0 #ffeb3b, 6px 6px 0 rgba(0,0,0,.15);
+    position: relative;
+    z-index: 1;
+  }
+  .comic-header .sub {
+    font-size: 1.1rem;
+    color: #333;
+    max-width: 480px;
+    margin: 8px auto 20px;
+    position: relative;
+    z-index: 1;
+    font-weight: 700;
+  }
+
+  /* Comic action stars */
+  .star { position: absolute; font-size: 1.6rem; animation: float 3s ease-in-out infinite; }
+  .star:nth-child(1) { top: 8%; left: 10%; animation-delay: 0s; }
+  .star:nth-child(2) { top: 15%; right: 12%; animation-delay: .5s; }
+  .star:nth-child(3) { bottom: 20%; left: 8%; animation-delay: 1s; }
+  .star:nth-child(4) { bottom: 12%; right: 15%; animation-delay: 1.5s; }
+  .star:nth-child(5) { top: 50%; right: 5%; animation-delay: .8s; }
+  .star:nth-child(6) { top: 30%; left: 3%; animation-delay: 1.2s; }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-15px) rotate(10deg)} }
+
+  /* ===== AGE SLIDER (Comic) ===== */
+  .comic-slider-wrap {
+    position: relative;
+    z-index: 1;
+    background: white;
+    border: 4px solid #1a1a1a;
+    border-radius: 16px;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.15);
+  }
+  .comic-slider-wrap label { font-weight: 900; font-size: .9rem; white-space: nowrap; }
+  .comic-slider-wrap .slider-area { flex: 1; min-width: 140px; display: flex; align-items: center; gap: 12px; }
+  .comic-slider-wrap input[type=range] {
+    flex: 1; -webkit-appearance: none; appearance: none;
+    height: 10px; border-radius: 5px;
+    background: linear-gradient(to right, #4caf50, #2196f3, #9c27b0, #e91e63);
+    border: 2px solid #1a1a1a;
+    outline: none;
+  }
+  .comic-slider-wrap input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 28px; height: 28px;
+    border-radius: 50%;
+    background: #ffeb3b;
+    border: 3px solid #1a1a1a;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(0,0,0,.2);
+  }
+  .age-show {
+    font-size: 2rem;
+    font-weight: 900;
+    min-width: 60px;
+    text-align: center;
+  }
+  .age-show.c3 { color: #4caf50; } .age-show.c6 { color: #2196f3; }
+  .age-show.c12 { color: #9c27b0; } .age-show.c15 { color: #e91e63; }
+
+  /* ===== COMIC NAV ===== */
+  .comic-nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    max-width: 640px;
+    margin: 16px auto 0;
+    position: relative;
+    z-index: 1;
+  }
+  .comic-nav a {
+    flex: 1; min-width: 100px;
+    text-align: center;
+    padding: 12px 8px;
+    border: 3px solid #1a1a1a;
+    border-radius: 12px;
+    background: white;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: .85rem;
+    color: #1a1a1a;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.12);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .comic-nav a:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(0,0,0,.12); }
+  .comic-nav a .ab { display: inline-block; padding: 0 8px; border-radius: 6px; color: white; font-size: .7rem; margin-right: 4px; }
+
+  /* ===== CONTAINER ===== */
+  .comic-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 16px 60px;
+  }
+
+  /* ===== COMIC STAGE ===== */
+  .comic-stage {
+    margin-bottom: 40px;
+    border: 4px solid #1a1a1a;
+    border-radius: 20px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 8px 8px 0 rgba(0,0,0,.12);
+    cursor: pointer;
+    transition: transform .2s;
+  }
+  .comic-stage:hover { transform: translate(2px, 2px); box-shadow: 6px 6px 0 rgba(0,0,0,.12); }
+
+  /* Stage header = comic title banner */
+  .comic-hd {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 3px dashed #ccc;
+    user-select: none;
+  }
+  .comic-hd .ch-age {
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    min-width: 64px;
+    padding: 4px 12px;
+    border: 3px solid;
+    border-radius: 12px;
+    text-align: center;
+  }
+  .c3 .ch-age { background: #e8f5e9; border-color: #4caf50; color: #4caf50; }
+  .c6 .ch-age { background: #e3f2fd; border-color: #2196f3; color: #2196f3; }
+  .c12 .ch-age { background: #f3e5f5; border-color: #9c27b0; color: #9c27b0; }
+  .c15 .ch-age { background: #fce4ec; border-color: #e91e63; color: #e91e63; }
+  .comic-hd .ch-info { flex: 1; }
+  .comic-hd .ch-info h2 { font-size: 1.3rem; font-weight: 900; }
+  .comic-hd .ch-info p { font-size: .85rem; color: #666; font-weight: 700; }
+  .comic-hd .ch-arrow {
+    font-size: 1.6rem;
+    transition: transform .3s;
+    color: #1a1a1a;
+  }
+  .comic-stage.open .comic-hd .ch-arrow { transform: rotate(180deg); }
+
+  /* Tags = comic action badges */
+  .comic-tags {
+    padding: 0 24px 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .comic-tag {
+    font-size: .75rem;
+    font-weight: 900;
+    padding: 3px 14px;
+    border-radius: 20px;
+    border: 2px solid #1a1a1a;
+  }
+  .comic-tag.key { background: #e8f5e9; color: #2e7d32; border-color: #4caf50; }
+  .comic-tag.warn { background: #fff3e0; color: #e65100; border-color: #ff9800; }
+  .comic-tag.phone { background: #e3f2fd; color: #1565c0; border-color: #2196f3; }
+
+  /* ===== Body (expand) ===== */
+  .comic-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .6s ease;
+  }
+  .comic-stage.open .comic-body { max-height: 15000px; }
+
+  .comic-inner {
+    padding: 20px 24px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 640px) { .comic-inner { grid-template-columns: 1fr; } }
+
+  /* Comic panel */
+  .panel {
+    border: 3px solid #1a1a1a;
+    border-radius: 14px;
+    padding: 16px;
+    background: #fafafa;
+    position: relative;
+  }
+  .panel::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; right: -8px;
+    width: 14px; height: 14px;
+    background: #1a1a1a;
+    border-radius: 50%;
+  }
+  .panel h3 {
+    font-size: .85rem;
+    font-weight: 900;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .panel ul { list-style: none; font-size: .85rem; }
+  .panel ul li { padding: 3px 0 3px 16px; position: relative; }
+  .panel ul li::before { content: '▸'; position: absolute; left: 0; font-weight: 900; }
+  .panel .bubble {
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: .8rem;
+    margin-top: 8px;
+    border: 2px solid;
+  }
+  .panel .bubble.tip { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+  .panel .bubble.danger { background: #fff3e0; border-color: #ff9800; color: #e65100; }
+
+  /* Full-width panels */
+  .panel.full { grid-column: 1 / -1; }
+
+  /* ===== COMIC CASES ===== */
+  .comic-cases { grid-column: 1 / -1; }
+  .comic-cases h3 { font-size: .9rem; font-weight: 900; color: #c62828; margin-bottom: 12px; }
+  .ccard {
+    border: 3px solid #1a1a1a;
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    font-size: .84rem;
+    background: #fff8f0;
+  }
+  .ccard:last-child { margin-bottom: 0; }
+  .ccard .cc-loc { font-size: .7rem; font-weight: 900; color: #bf360c; background: #fff3e0; display: inline-block; padding: 1px 10px; border-radius: 6px; margin-bottom: 4px; border: 1.5px solid #e65100; }
+  .ccard .cc-title { font-weight: 900; color: #bf360c; margin-bottom: 4px; }
+  .ccard .cc-body { color: #4e342e; }
+  .ccard .cc-body strong { color: #1a1a1a; }
+  .ccard .cc-lesson { margin-top: 6px; padding: 6px 10px; background: #fff3e0; border-radius: 8px; font-size: .8rem; color: #e65100; border: 1.5px solid #e65100; }
+  .ccard .cc-lesson strong { color: #bf360c; }
+  .ccard.ok { background: #f1f8e9; }
+  .ccard.ok .cc-loc { background: #e8f5e9; color: #2e7d32; border-color: #4caf50; }
+  .ccard.ok .cc-title { color: #2e7d32; }
+  .ccard.ok .cc-lesson { background: #e8f5e9; color: #2e7d32; border-color: #4caf50; }
+
+  /* ===== PHONE GUIDE ===== */
+  .phone-comic { grid-column: 1 / -1; margin-top: 4px; }
+  .phone-comic h3 { font-size: .9rem; font-weight: 900; color: #1565c0; margin-bottom: 10px; }
+  .phone-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .phone-grid { grid-template-columns: 1fr; } }
+  .pcard {
+    border: 3px solid #1a1a1a;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: .84rem;
+    background: #e3f2fd;
+  }
+  .pcard h4 { font-size: .85rem; font-weight: 900; color: #1565c0; margin-bottom: 6px; }
+  .pcard ul { list-style: none; }
+  .pcard ul li { padding: 3px 0 3px 14px; position: relative; }
+  .pcard ul li::before { content: '✅'; position: absolute; left: -4px; font-size: .7rem; }
+  .pcard ul li.no::before { content: '❌'; }
+  .pcard.warn { background: #fff3e0; }
+  .pcard.warn h4 { color: #e65100; }
+  .pcard.danger { background: #ffebee; }
+  .pcard.danger h4 { color: #c62828; }
+
+  /* Speech bubble talk */
+  .speech-bubble {
+    grid-column: 1 / -1;
+    background: #e8f5e9;
+    border: 3px solid #1a1a1a;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin-top: 12px;
+    position: relative;
+  }
+  .speech-bubble::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: 30px;
+    border: 12px solid transparent;
+    border-bottom: 12px solid #1a1a1a;
+  }
+  .speech-bubble h4 { font-size: .85rem; font-weight: 900; color: #2e7d32; margin-bottom: 6px; }
+  .speech-bubble .tb {
+    background: white; border-radius: 10px; padding: 10px 14px;
+    margin: 6px 0; border: 2.5px solid #43a047;
+    font-style: italic; color: #37474f; position: relative;
+  }
+  .speech-bubble .tb::before {
+    content: '💬';
+    position: absolute;
+    top: -10px; left: -8px;
+    font-size: .8rem;
+  }
+
+  /* ===== HABIT COMIC ===== */
+  .habit-comic { grid-column: 1 / -1; margin-top: 4px; }
+  .habit-comic h3 { font-size: .9rem; font-weight: 900; color: #6a1b9a; margin-bottom: 10px; }
+  .hgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .hgrid { grid-template-columns: 1fr; } }
+  .hcard { border: 3px solid #1a1a1a; border-radius: 14px; padding: 14px; font-size: .84rem; }
+  .hcard.doh { background: #fce4ec; }
+  .hcard.keep { background: #e8f5e9; }
+  .hcard h4 { font-size: .85rem; font-weight: 900; margin-bottom: 8px; }
+  .hcard.doh h4 { color: #c62828; }
+  .hcard.keep h4 { color: #2e7d32; }
+  .hitem {
+    margin-bottom: 8px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,.65);
+    border: 2px dashed #bbb;
+    border-radius: 10px;
+  }
+  .hitem:last-child { margin-bottom: 0; }
+  .hitem .hi-name { font-weight: 900; font-size: .82rem; }
+  .hitem .hi-name .badge { display: inline-block; font-size: .6rem; padding: 1px 8px; border-radius: 6px; font-weight: 900; margin-left: 4px; }
+  .hitem .hi-name .badge.fix { background: #ffcdd2; color: #c62828; }
+  .hitem .hi-name .badge.ok { background: #c8e6c9; color: #2e7d32; }
+  .hitem .hi-method { font-size: .8rem; color: #37474f; margin-top: 4px; padding: 6px 8px; background: white; border-radius: 8px; border: 1.5px solid #e0e0e0; }
+  .hitem .hi-method strong { color: #1a1a1a; }
+
+  /* ===== QUOTE COMIC ===== */
+  .quote-comic { grid-column: 1 / -1; margin-top: 8px; }
+  .quote-card {
+    border: 4px solid #1a1a1a;
+    border-radius: 18px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f3e5f5, #ede7f6);
+    text-align: center;
+  }
+  .quote-card .qt {
+    font-size: .95rem;
+    font-style: italic;
+    font-weight: 700;
+    color: #4a148c;
+    line-height: 1.7;
+  }
+  .quote-card .qt::before { content: '❝'; font-size: 1.6rem; color: #7b1fa2; }
+  .quote-card .qt::after { content: '❞'; font-size: 1.6rem; color: #7b1fa2; }
+  .quote-card .qa { margin-top: 6px; font-size: .78rem; color: #7b1fa2; font-weight: 900; }
+  .quote-card .qe {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: white;
+    border: 2.5px solid #7b1fa2;
+    border-radius: 12px;
+    color: #37474f;
+    font-size: .8rem;
+    font-style: normal;
+    text-align: left;
+  }
+
+  /* ===== Install Banner ===== */
+  .install-banner {
+    position: fixed; bottom: 16px; left: 16px; right: 16px;
+    max-width: 380px; margin: 0 auto;
+    background: white; border: 3px solid #1a1a1a;
+    border-radius: 16px; padding: 12px 16px;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.15);
+    display: flex; align-items: center; gap: 12px;
+    z-index: 100; transform: translateY(140px); transition: transform .4s ease;
+  }
+  .install-banner.show { transform: translateY(0); }
+  .install-banner .ibi { font-size: 1.8rem; }
+  .install-banner .ibt { flex:1; font-size: .82rem; color: #1a1a1a; font-weight: 700; }
+  .install-banner .ibt strong { display: block; font-size: .9rem; }
+  .install-banner .ibb {
+    background: #ffeb3b; color: #1a1a1a; border: 2.5px solid #1a1a1a;
+    padding: 8px 18px; border-radius: 10px; font-size: .82rem;
+    font-weight: 900; cursor: pointer; box-shadow: 3px 3px 0 rgba(0,0,0,.1);
+  }
+  .install-banner .ibx {
+    background: none; border: 2px solid #1a1a1a;
+    color: #1a1a1a; font-size: 1.1rem; font-weight: 900;
+    cursor: pointer; padding: 2px 8px; border-radius: 8px;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 40px 20px 100px;
+    color: #888;
+    font-size: .8rem;
+    font-weight: 700;
+  }
+
+  /* ===== Sticky Bottom Nav ===== */
+  .sticky-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 99;
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    background: rgba(255,249,230,.95);
+    border-top: 3px solid #1a1a1a;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transform: translateY(100%);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+  }
+  .sticky-nav.show { transform: translateY(0); }
+  .sticky-nav button {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 4px;
+    border: 2.5px solid #1a1a1a;
+    border-radius: 10px;
+    background: white;
+    font-weight: 900;
+    font-size: .75rem;
+    color: #1a1a1a;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(0,0,0,.1);
+    transition: transform .1s, box-shadow .1s;
+    text-align: center;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .sticky-nav button:hover { transform: translate(1px, 1px); box-shadow: 1px 1px 0 rgba(0,0,0,.1); }
+  .sticky-nav button .sn-age { font-size: .6rem; display: block; opacity: .7; }
+  .sticky-nav button.sn-c3 { border-left: 4px solid #4caf50; }
+  .sticky-nav button.sn-c6 { border-left: 4px solid #2196f3; }
+  .sticky-nav button.sn-c12 { border-left: 4px solid #9c27b0; }
+  .sticky-nav button.sn-c15 { border-left: 4px solid #e91e63; }
+
+  /* ===== Back to Top ===== */
+  .back-top {
+    position: fixed;
+    bottom: 76px;
+    right: 16px;
+    z-index: 98;
+    width: 44px; height: 44px;
+    border: 3px solid #1a1a1a;
+    border-radius: 50%;
+    background: #ffeb3b;
+    font-size: 1.3rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.12);
+    transition: transform .25s, opacity .25s;
+    opacity: 0;
+    pointer-events: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .back-top.show { opacity: 1; pointer-events: auto; }
+  .back-top:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 rgba(0,0,0,.12); }
+
+  /* Highlight current stage on scroll */
+  .comic-stage.highlight { box-shadow: 0 0 0 4px #ffeb3b, 8px 8px 0 rgba(0,0,0,.12); transition: box-shadow .3s; }
+  .comic-stage { transition: box-shadow .3s; }
+</style>
+</head>
+<body>
+
+<!-- ============ COMIC HERO ============ -->
+<div class="comic-header halftone">
+  <div class="star">⭐</div><div class="star">💥</div><div class="star">✨</div>
+  <div class="star">🌟</div><div class="star">🔥</div><div class="star">💪</div>
+
+  <div class="burst">
+    <svg viewBox="0 0 120 120">
+      <polygon points="60,5 73,42 113,42 81,66 92,105 60,82 28,105 39,66 7,42 47,42" fill="#ffeb3b" stroke="#1a1a1a" stroke-width="3"/>
+    </svg>
+    <span class="burst-text">🌱</span>
+  </div>
+
+  <h1>成长坐标</h1>
+  <p class="sub">不跟风 · 不焦虑 · 每个年龄有每个年龄该做的事</p>
+  <p style="margin-top:4px;font-size:.82rem;font-weight:700;color:#333;position:relative;z-index:1;">编撰：罗重阳</p>
+
+  <!-- Slider -->
+  <div class="comic-slider-wrap">
+    <label>🎯 孩子几岁？</label>
+    <div class="slider-area">
+      <input type="range" id="ageSlider" min="3" max="18" value="6" step="1">
+      <span class="age-show c6" id="ageDisplay">6</span>
+    </div>
+  </div>
+
+  <div class="comic-nav">
+    <a href="#c3"><span class="ab" style="background:#4caf50">3-6</span> 学前</a>
+    <a href="#c6"><span class="ab" style="background:#2196f3">6-12</span> 小学</a>
+    <a href="#c12"><span class="ab" style="background:#9c27b0">12-15</span> 初中</a>
+    <a href="#c15"><span class="ab" style="background:#e91e63">15-18</span> 高中</a>
+  </div>
+</div>
+
+<div class="comic-container">
+
+  <!-- ============== 3-6岁 ============== -->
+  <div class="comic-stage c3" id="c3" onclick="toggle(this)">
+    <div class="comic-hd">
+      <div class="ch-age">3-6</div>
+      <div class="ch-info"><h2>🌿 学前探索期</h2><p>玩是最大的学习 · 幼儿园阶段</p></div>
+      <div class="ch-arrow">▼</div>
+    </div>
+    <div class="comic-tags">
+      <span class="comic-tag key">🔑 语言敏感期</span>
+      <span class="comic-tag key">🔑 习惯养成黄金期</span>
+      <span class="comic-tag warn">⚠️ 不要过度学科化</span>
+      <span class="comic-tag phone">📱 家长先放下手机</span>
+    </div>
+    <div class="comic-body">
+      <div class="comic-inner">
+
+        <div class="panel"><h3>🧠 认知发展</h3>
+          <ul><li>语言爆发：词汇量 300→3000+</li><li>逻辑萌芽：分类、排序、因果</li><li>想象力最旺盛的阶段</li><li>无意记忆为主，别强迫背诵</li></ul>
+          <div class="bubble tip">💡 多读绘本多对话。每天词汇量差距可达3000万。</div>
+        </div>
+        <div class="panel"><h3>📚 学习规划</h3>
+          <ul><li>兴趣探索 &gt; 技能训练</li><li>推荐：画画/律动/体能/积木</li><li>✖️ 不推荐：拼音算术提前学</li><li>兴趣班不超过2个/周</li></ul>
+          <div class="bubble danger">⚠️ 报班越少，后劲越足。</div>
+        </div>
+        <div class="panel"><h3>🤝 社交情商</h3>
+          <ul><li>"平行游戏"→"合作游戏"</li><li>学会分享、轮流、等待</li><li>情绪识别：开心/难过/生气/害怕</li><li>规则意识开始形成</li></ul>
+        </div>
+        <div class="panel"><h3>🏃 身体心理</h3>
+          <ul><li>大肌肉：跑跳攀爬，每天户外≥1h</li><li>精细动作：握笔/剪纸/扣扣子</li><li>自理：自己穿衣/吃饭/收拾</li><li>5岁换牙，注意口腔</li></ul>
+        </div>
+
+        <!-- Cases -->
+        <div class="comic-cases">
+          <h3>📋 真实案例</h3>
+          <div class="ccard"><div class="cc-loc">📍 北京·海淀</div><div class="cc-title">❌ 拼音班提前学→上课走神成习惯</div><div class="cc-body">海淀妈妈跟风报班4岁学拼音。上小学觉得学过就不听课，走神成了改不掉的习惯。提前学优势撑不过一学期。</div><div class="cc-lesson"><strong>教训：</strong>损失的专注力是一辈子的。</div></div>
+          <div class="ccard"><div class="cc-loc">📍 上海·浦东</div><div class="cc-title">❌ 电视当保姆→语言发育迟缓</div><div class="cc-body">奶奶每天给看2h动画片，3岁词汇量不到同龄人一半。诊断：缺乏真人互动。</div><div class="cc-lesson"><strong>教训：</strong>2岁以下零屏幕，2-5岁每天≤1h。</div></div>
+          <div class="ccard"><div class="cc-loc">📍 广州·越秀</div><div class="cc-title">❌ 全包办→感统失调</div><div class="cc-body">5岁还喂饭穿衣，上小学跳绳不会写字歪扭。关键窗口期错过了。</div><div class="cc-lesson"><strong>教训：</strong>爱是放手让TA做自己的事。</div></div>
+          <div class="ccard ok"><div class="cc-loc">📍 浙江·杭州</div><div class="cc-title">✅ 每天20分钟亲子阅读</div><div class="cc-body">坚持睡前读绘本不强迫认字，6岁女儿语言能力远超同龄人。3年≈365小时的差距。</div><div class="cc-lesson"><strong>启示：</strong>性价比最高的学前教育。</div></div>
+        </div>
+
+        <!-- Phone -->
+        <div class="phone-comic">
+          <h3>📱 如何让孩子放下手机</h3>
+          <div class="phone-grid">
+            <div class="pcard"><h4>🎯 核心</h4><ul><li>2岁以下<strong>零屏幕</strong></li><li>2-5岁每天≤1h</li><li>家长陪同+讨论</li><li>睡前一小时禁屏</li></ul></div>
+            <div class="pcard warn"><h4>⛔ 别做</h4><ul><li class="no">❌ 手机当哄娃神器</li><li class="no">❌ 吃饭各看各的</li><li class="no">❌ 家长刷手机让孩子看书</li></ul></div>
+            <div class="pcard"><h4>✅ 替代</h4><ul><li>户外/绘本/积木/拼图</li><li>全家"无手机时间"</li></ul></div>
+            <div class="pcard"><h4>🔄 已上瘾</h4><ul><li>逐步缩短1h→40→20</li><li>家长先放下手机</li></ul></div>
+          </div>
+          <div class="speech-bubble"><h4>💬 话术</h4><div class="tb">"宝宝，动画片看完了，我们来搭积木！你看妈妈搭了一个超级城堡～"</div><div class="tb">"小猪佩奇要睡了，明天再叫醒它。妈妈给你讲故事好不好？"</div></div>
+        </div>
+
+        <!-- Habits -->
+        <div class="habit-comic">
+          <h3>🔧 习惯养成工具箱</h3>
+          <div class="hgrid">
+            <div class="hcard doh"><h4>❌ 坏习惯改正</h4>
+              <div class="hitem"><div class="hi-name">吃饭看动画片 <span class="badge fix">改正</span></div><div class="hi-method"><strong>逐步替换法：</strong>第1周看10min→开吃关掉，第2周看5min→开吃关掉，第3周不看直接吃。让饭菜有趣（卡通饭团）。<strong>坚持1-2周别心软。</strong></div></div>
+              <div class="hitem"><div class="hi-name">睡前玩平板 <span class="badge fix">改正</span></div><div class="hi-method"><strong>睡前仪式替代：</strong>洗澡→读绘本→关灯聊天5min→睡觉。前3天会闹，<strong>坚持1周形成新反射。</strong></div></div>
+              <div class="hitem"><div class="hi-name">不收拾玩具 <span class="badge fix">改正</span></div><div class="hi-method"><strong>游戏化法：</strong>"送玩具回家比赛"，放一首歌看谁收得快。"一换一"：收好这个才能拿下一个。</div></div>
+            </div>
+            <div class="hcard keep"><h4>✅ 好习惯保持</h4>
+              <div class="hitem"><div class="hi-name">每天亲子阅读 <span class="badge ok">保持</span></div><div class="hi-method"><strong>固定时间+贴纸奖励：</strong>每天睡前同一时间读，读完贴一张贴纸在"阅读日历"。集满10张换一本新书，让孩子<strong>产生期待。</strong></div></div>
+              <div class="hitem"><div class="hi-name">自己穿衣吃饭 <span class="badge ok">保持</span></div><div class="hi-method"><strong>赋予掌控感：</strong>提前一晚让选2-3个搭配。"今天穿蓝色还是红色？你自己决定。"</div></div>
+              <div class="hitem"><div class="hi-name">收拾玩具 <span class="badge ok">保持</span></div><div class="hi-method"><strong>固定流程：</strong>玩完→唱收拾歌→放回原位→击掌庆祝。形成肌肉记忆。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote -->
+        <div class="quote-comic">
+          <div class="quote-card">
+            <div class="qt">教育就是培养习惯。少成若天性，习惯如自然</div>
+            <div class="qa">—— 孔子 · 春秋时期思想家、教育家</div>
+            <div class="qe"><strong>📖 实例解读：</strong>叶圣陶说："什么是教育？简单一句话，就是养成良好的习惯。"北师大的追踪研究发现：学龄前习惯良好的孩子，成年后成就和幸福感显著更高。<strong>3-6岁养成的习惯会像"天性"一样伴随一生。</strong></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 6-12岁 ============== -->
+  <div class="comic-stage c6" id="c6" onclick="toggle(this)">
+    <div class="comic-hd">
+      <div class="ch-age">6-12</div>
+      <div class="ch-info"><h2>🌳 小学成长期</h2><p>学习习惯定型的六年</p></div>
+      <div class="ch-arrow">▼</div>
+    </div>
+    <div class="comic-tags">
+      <span class="comic-tag key">🔑 学习习惯</span>
+      <span class="comic-tag key">🔑 兴趣做减法</span>
+      <span class="comic-tag warn">⚠️ 分数不是一切</span>
+      <span class="comic-tag phone">📱 立规矩趁现在</span>
+    </div>
+    <div class="comic-body">
+      <div class="comic-inner">
+
+        <div class="panel"><h3>🧠 认知发展</h3>
+          <ul><li>低年级：具象思维</li><li>中年级：抽象思维开始</li><li>注意力：15→40分钟</li><li>元认知萌芽</li></ul>
+          <div class="bubble tip">💡 三四年级成绩波动正常。</div>
+        </div>
+        <div class="panel"><h3>📚 学习规划</h3>
+          <ul><li>一二年级：书写/阅读/作息</li><li>三四年级：自学/错题整理</li><li>五六年级：预习-听课-复习</li><li>兴趣班留1-2个</li></ul>
+          <div class="bubble danger">⚠️ 低年级狂补课，高年级后劲不足。</div>
+        </div>
+        <div class="panel"><h3>🤝 社交情商</h3>
+          <ul><li>同伴 > 亲子影响力</li><li>学会处理冲突/输赢</li><li>共情快速发展</li><li>三四年级小团体出现</li></ul>
+        </div>
+        <div class="panel"><h3>🏃 身体心理</h3>
+          <ul><li>近视防控——户外2h/天</li><li>坐姿握笔定视力</li><li>高年级青春期前奏</li><li>性教育不能等</li></ul>
+          <div class="bubble tip">💡 五年级后睡够9h。</div>
+        </div>
+
+        <div class="comic-cases">
+          <h3>📋 真实案例</h3>
+          <div class="ccard"><div class="cc-loc">📍 广东·深圳</div><div class="cc-title">❌ 三科补习三年级崩盘</div><div class="cc-body">小杰一年级报三科辅导班，前两年95+。三年级没有自学能力，上课不听因为"补习班会讲"。四年级数学62分。</div><div class="cc-lesson"><strong>教训：</strong>依赖补习班=慢性自杀。</div></div>
+          <div class="ccard"><div class="cc-loc">📍 湖北·武汉</div><div class="cc-title">❌ 怕戴眼镜不好看，150→400度</div><div class="cc-body">一年级150度妈妈没配镜，三年后400度。每天户外2h的孩子近视率不到10%。</div><div class="cc-lesson"><strong>教训：</strong>近视不可逆，户外2h是关键。</div></div>
+          <div class="ccard"><div class="cc-loc">📍 河南·郑州</div><div class="cc-title">❌ "考这点分还有脸回家"→厌学</div><div class="cc-body">彤彤85分全班前十五，妈妈骂笨。从此害怕考试，五年级厌学。心理诊断：习得性无助。</div><div class="cc-lesson"><strong>教训：</strong>只看分数不看进步，孩子失去动力。</div></div>
+          <div class="ccard ok"><div class="cc-loc">📍 四川·成都</div><div class="cc-title">✅ 不补课只读书后劲十足</div><div class="cc-body">每晚全家读书30分钟不限内容。六年级语文前三，初中物理化学也不费劲。坚持6年=1095h。</div><div class="cc-lesson"><strong>启示：</strong>阅读是一切学科的基础。</div></div>
+        </div>
+
+        <div class="phone-comic">
+          <h3>📱 如何让孩子放下手机</h3>
+          <div class="phone-grid">
+            <div class="pcard"><h4>🎯 核心</h4><ul><li>小学<strong>不配手机</strong>(电话手表够用)</li><li>每天屏幕≤1h</li><li>学习时手机放客厅</li><li>家长也要做到</li></ul></div>
+            <div class="pcard warn"><h4>⛔ 别做</h4><ul><li class="no">❌ "写完作业就让你玩"</li><li class="no">❌ 出门塞手机哄娃</li><li class="no">❌ 自己刷手机骂孩子</li></ul></div>
+            <div class="pcard"><h4>✅ 替代</h4><ul><li>爱好：乐高/画画/乒乓球</li><li>周末爬山/打球</li><li>全家看纪录片</li></ul></div>
+            <div class="pcard"><h4>🔄 已上瘾</h4><ul><li>不要瞬间没收，减量式</li><li>签"手机公约"贴墙</li><li>每周减15min/天</li></ul></div>
+          </div>
+          <div class="speech-bubble"><h4>💬 话术</h4><div class="tb">"妈妈发现你看手机越来越多了，我们来一起定个规则好不好？你提建议，最后拉钩。"</div><div class="tb">"爸爸今天也不刷手机了，我们仨一起拼乐高！看谁先找到第一块红色～"</div></div>
+        </div>
+
+        <div class="habit-comic">
+          <h3>🔧 习惯养成工具箱</h3>
+          <div class="hgrid">
+            <div class="hcard doh"><h4>❌ 坏习惯改正</h4>
+              <div class="hitem"><div class="hi-name">写作业磨蹭拖拉 <span class="badge fix">改正</span></div><div class="hi-method"><strong>番茄钟法：</strong>写15min→休5min为一个循环。计时器倒计时可视化。<strong>休息时离开书桌。</strong>1周后延到20min。很多孩子不是不会写，是<strong>缺乏时间感知。</strong></div></div>
+              <div class="hitem"><div class="hi-name">字写得潦草 <span class="badge fix">改正</span></div><div class="hi-method"><strong>每日3分钟练字法：</strong>每天就写3行，但要求认真写，写不好重来。坚持21天形成微习惯。检查<strong>铅笔和握笔姿势</strong>——很多孩子字丑是因为工具不对。</div></div>
+              <div class="hitem"><div class="hi-name">顶嘴不尊重 <span class="badge fix">改正</span></div><div class="hi-method"><strong>冷静角+延迟对话：</strong>"你情绪不好，我们先安静3分钟再谈。"设立"冷静角"不是罚站。<strong>关键：双方冷静后再复盘，不当场分对错。</strong></div></div>
+            </div>
+            <div class="hcard keep"><h4>✅ 好习惯保持</h4>
+              <div class="hitem"><div class="hi-name">课前预习 <span class="badge ok">保持</span></div><div class="hi-method"><strong>五步预习法：</strong>①翻标题 ②看黑体字/公式 ③读课后题做标记 ④带着问题去上课 ⑤课后对照。每次5分钟，<strong>听课效率提升50%。</strong></div></div>
+              <div class="hitem"><div class="hi-name">每天阅读 <span class="badge ok">保持</span></div><div class="hi-method"><strong>"从不间断"原则：</strong>再忙也读5min。固定时间（睡前最佳）。<strong>孩子看到你在看书，比说一百句"多读书"都有用。</strong>建立家庭阅读角。</div></div>
+              <div class="hitem"><div class="hi-name">整理错题 <span class="badge ok">保持</span></div><div class="hi-method"><strong>三色笔法：</strong>黑抄题/蓝写过程/红写错误原因。每周翻一次。<strong>不要追求精美，追求简单持续。</strong>很多孩子半途而废是因为把错题本搞成了"手账"。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-comic">
+          <div class="quote-card">
+            <div class="qt">我们每个人都是由自己一再重复的行为所铸造的。因而，优秀不是一种行为，而是一种习惯</div>
+            <div class="qa">—— 亚里士多德 · 古希腊哲学家</div>
+            <div class="qe"><strong>📖 实例解读：</strong>詹姆斯说："种下一个行动收获一种习惯，种下一种习惯收获一种性格，种下一种性格收获一种命运。"上海某重点小学实验：培养三年级"预习-听课-复习"习惯一学期，实验组平均分高12分，<strong>学习主动性也明显更强。</strong></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 12-15岁 ============== -->
+  <div class="comic-stage c12" id="c12" onclick="toggle(this)">
+    <div class="comic-hd">
+      <div class="ch-age">12-15</div>
+      <div class="ch-info"><h2>🔥 青春期风暴</h2><p>初中 · 最大的挑战也是最大的机会</p></div>
+      <div class="ch-arrow">▼</div>
+    </div>
+    <div class="comic-tags">
+      <span class="comic-tag key">🔑 亲子关系转型</span>
+      <span class="comic-tag key">🔑 自学能力定型</span>
+      <span class="comic-tag warn">⚠️ 手机管理</span>
+      <span class="comic-tag phone">📱 管不住=成绩崩</span>
+    </div>
+    <div class="comic-body">
+      <div class="comic-inner">
+
+        <div class="panel"><h3>🧠 认知发展</h3>
+          <ul><li>形式运算：抽象推理</li><li>质疑权威=独立思考</li><li>自我意识觉醒</li><li>理想主义倾向</li></ul>
+          <div class="bubble tip">💡 引导论证，不是压制。</div>
+        </div>
+        <div class="panel"><h3>📚 学习规划</h3>
+          <ul><li>"老师教"→"自己学"</li><li>学科分化显现</li><li>初二两极分化</li><li>升学路径考虑</li></ul>
+          <div class="bubble danger">⚠️ 手机管控=成绩。</div>
+        </div>
+        <div class="panel"><h3>🤝 社交情商</h3>
+          <ul><li>同伴>父母影响</li><li>早恋要引导别禁止</li><li>校园霸凌高发期</li><li>网络社交风险</li></ul>
+        </div>
+        <div class="panel"><h3>🏃 身体心理</h3>
+          <ul><li>身高猛长期</li><li>情绪波动大</li><li>睡眠问题突出</li><li>运动是最好的心理调节</li></ul>
+          <div class="bubble danger">⚠️ 抑郁高发！持续低落超2周需重视。</div>
+        </div>
+
+        <div class="comic-cases">
+          <h3>📋 真实案例</h3>
+          <div class="ccard"><div class="cc-loc">📍 湖南·长沙</div><div class="cc-title">❌ 一部手机毁了优等生</div><div class="cc-body">小军初一前十，奖励手机后每天刷3h短视频。初二跌到40名，收手机以跳楼威胁。初三没考上高中。</div><div class="cc-lesson"><strong>教训：</strong>手机不能当奖励。初一就要立规矩。</div></div>
+          <div class="ccard"><div class="cc-loc">📍 江苏·南京</div><div class="cc-title">❌ 早恋被大闹学校孩子自残</div><div class="cc-body">初二女生跟男生关系好，妈妈大闹学校。孩子被羞辱开始自残。心理老师：正常好感被过度反应逼成创伤。</div><div class="cc-lesson"><strong>教训：</strong>青春期好感正常，禁不如导。</div></div>
+          <div class="ccard"><div class="cc-loc">📍 陕西·西安</div><div class="cc-title">❌ "你就是矫情"延误抑郁</div><div class="cc-body">初二男生说"活着没意思"被爸爸批评半年。班主任发现划痕送医——中度抑郁。青少年抑郁检出率24.6%。</div><div class="cc-lesson"><strong>教训：</strong>持续低落+自伤=尽快就医。</div></div>
+          <div class="ccard ok"><div class="cc-loc">📍 江苏·苏州</div><div class="cc-title">✅ 信任比监控有用</div><div class="cc-body">初二男孩想去网吧，妈妈说"我相信你能管好自己"。他6点半就回了，后来同学叫他通宵他反而劝别人。</div><div class="cc-lesson"><strong>启示：</strong>青春期最渴望被当大人对待。</div></div>
+        </div>
+
+        <div class="phone-comic">
+          <h3>📱 如何让孩子放下手机</h3>
+          <div class="phone-grid">
+            <div class="pcard"><h4>🎯 核心</h4><ul><li><strong>共同制定</strong>规则</li><li>娱乐≤30-40min/天</li><li>晚10点手机放客厅</li><li>关注看什么，不只是时长</li></ul></div>
+            <div class="pcard danger"><h4>⛔ 最忌讳</h4><ul><li class="no">❌ 初一不管初二管不了</li><li class="no">❌ 简单没收——青春期会拼命</li><li class="no">❌ 手机当奖惩工具</li></ul></div>
+            <div class="pcard"><h4>✅ 有效</h4><ul><li>签协议双方遵守</li><li>线下替代：篮球/滑板/吉他</li><li>周末无屏幕日</li></ul></div>
+            <div class="pcard"><h4>🔄 已上瘾</h4><ul><li>先共情再谈判</li><li>逐步减量</li><li>严重时专业帮助</li></ul></div>
+          </div>
+          <div class="speech-bubble"><h4>💬 话术</h4><div class="tb">"我不是要没收你的手机，我知道那是你的社交工具。但我们一起商量一个两全其美的办法？"</div><div class="tb">"你知道抖音为什么上瘾吗？它的算法每一条都是算好了的。你愿意被算法控制吗？"</div></div>
+        </div>
+
+        <div class="habit-comic">
+          <h3>🔧 习惯养成工具箱</h3>
+          <div class="hgrid">
+            <div class="hcard doh"><h4>❌ 坏习惯改正</h4>
+              <div class="hitem"><div class="hi-name">刷短视频成瘾 <span class="badge fix">改正</span></div><div class="hi-method"><strong>替代-减量-替代循环：</strong>①找到他最喜欢的类型，找线下替代品；②每周减少15min；③用新活动填补空白。<strong>只没收不填补，100%反弹！</strong></div></div>
+              <div class="hitem"><div class="hi-name">熬夜晚睡 <span class="badge fix">改正</span></div><div class="hi-method"><strong>物理隔离+光照调整：</strong>①晚10点全家手机放客厅充电盒；②睡前一小时调暗灯光；③早起用自然光唤醒。<strong>蓝光抑制褪黑素，不解决光源说"早点睡"全是白费。</strong></div></div>
+              <div class="hitem"><div class="hi-name">回家关门不说话 <span class="badge fix">改正</span></div><div class="hi-method"><strong>餐桌非正式沟通：</strong>别追到房间问"今天学校怎么样"。晚饭不谈学习只聊八卦趣事。家长先分享自己的糗事，孩子放松了自然会开口。<strong>创造安全的非评判环境。</strong></div></div>
+            </div>
+            <div class="hcard keep"><h4>✅ 好习惯保持</h4>
+              <div class="hitem"><div class="hi-name">每天运动 <span class="badge ok">保持</span></div><div class="hi-method"><strong>伙伴绑定法：</strong>找个同学一起运动，或加入校队。<strong>青春期最在意同伴，有伙伴坚持概率高3倍。</strong>运动能有效缓解青春期焦虑。</div></div>
+              <div class="hitem"><div class="hi-name">记笔记 <span class="badge ok">保持</span></div><div class="hi-method"><strong>简化康奈尔：</strong>笔记本分两栏——右栏记关键词，左栏补充理解和提问，底部总结3句话。关键不是漂亮，而是<strong>有"课后回顾"这个动作。</strong></div></div>
+              <div class="hitem"><div class="hi-name">每周复盘 <span class="badge ok">保持</span></div><div class="hi-method"><strong>周日15分钟复盘：</strong>①这周最有用的知识点 ②最大困难 ③下周改进的一件事。<strong>家长也做自己的复盘跟孩子分享</strong>——让他看到这是终身能力。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-comic">
+          <div class="quote-card">
+            <div class="qt">教育孩子的全部奥秘在于相信孩子、解放孩子</div>
+            <div class="qa">—— 陶行知 · 中国近代教育家</div>
+            <div class="qe"><strong>📖 实例解读：</strong>陶行知"四颗糖"的故事：一个男生欺负同学被叫到办公室。陶行知没批评反而奖励——"你按时到了"、"我叫停你就停了"、"你是在路见不平"。男生哭了，陶行知才拿出第四颗糖——"知错能改"。<strong>面对青春期孩子，批评往往适得其反。先信任，孩子才会真正愿意改变。</strong></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ============== 15-18岁 ============== -->
+  <div class="comic-stage c15" id="c15" onclick="toggle(this)">
+    <div class="comic-hd">
+      <div class="ch-age">15-18</div>
+      <div class="ch-info"><h2>🌟 塑造未来期</h2><p>高中 · 成年前的最后关键阶段</p></div>
+      <div class="ch-arrow">▼</div>
+    </div>
+    <div class="comic-tags">
+      <span class="comic-tag key">🔑 生涯规划</span>
+      <span class="comic-tag key">🔑 放权</span>
+      <span class="comic-tag warn">⚠️ 家长焦虑会传染</span>
+      <span class="comic-tag phone">📱 靠自律不靠管控</span>
+    </div>
+    <div class="comic-body">
+      <div class="comic-inner">
+
+        <div class="panel"><h3>🧠 认知发展</h3>
+          <ul><li>批判性思维接近成熟</li><li>多变量系统思考</li><li>价值观形成期</li><li>自我规划能力</li></ul>
+          <div class="bubble tip">💡 多讨论社会议题。</div>
+        </div>
+        <div class="panel"><h3>📚 学习规划</h3>
+          <ul><li>高一：适应+选科</li><li>高二：专攻+综评</li><li>高三：冲刺+心态</li><li>多元升学路径</li></ul>
+          <div class="bubble danger">⚠️ 高考是节点，不是终点。</div>
+        </div>
+        <div class="panel"><h3>🤝 社交情商</h3>
+          <ul><li>深度友谊</li><li>健康恋爱观</li><li>自我认同</li><li>社会责任意识</li></ul>
+        </div>
+        <div class="panel"><h3>🏃 身体心理</h3>
+          <ul><li>身体接近成人</li><li>压力管理成核心</li><li>睡眠剥夺普遍</li><li>家长：管理者→顾问</li></ul>
+          <div class="bubble danger">⚠️ 焦虑来自家长，不是孩子。</div>
+        </div>
+
+        <div class="comic-cases">
+          <h3>📋 真实案例</h3>
+          <div class="ccard"><div class="cc-loc">📍 山东·济南</div><div class="cc-title">❌ "考不上985就完了"考前崩溃</div><div class="cc-body">高三男生成绩前100，妈妈每天念叨。一模前崩溃大哭"我不考了"。焦虑90%来自家长。</div><div class="cc-lesson"><strong>教训：</strong>做好后勤，闭上嘴巴。</div></div>
+          <div class="ccard"><div class="cc-loc">📍 安徽·合肥</div><div class="cc-title">❌ 管越紧摆烂越狠</div><div class="cc-body">高二小智被全方位管控，故意摆烂上课睡觉交白卷，从前100掉到400+。妈妈退了一步说"我相信你"，他慢慢恢复。</div><div class="cc-lesson"><strong>教训：</strong>跟他站一边，不是站对面。</div></div>
+          <div class="ccard"><div class="cc-loc">📍 福建·厦门</div><div class="cc-title">❌ 熬夜到1点成绩反降</div><div class="cc-body">高三女生每天1点睡5点半起，成绩不升反降。医生：睡不足7h，大脑记忆巩固无法完成。</div><div class="cc-lesson"><strong>教训：</strong>7h睡眠+午休20min，效率比熬夜高30%。</div></div>
+          <div class="ccard ok"><div class="cc-loc">📍 云南·昆明</div><div class="cc-title">✅ 退一步超常发挥30分</div><div class="cc-body">高三男生妈妈说"这一年是你的事，我相信你"。他自己制定计划，高考多30分。"我妈相信我，我不能让她失望。"</div><div class="cc-lesson"><strong>启示：</strong>信任是最有力的推动力。</div></div>
+        </div>
+
+        <div class="phone-comic">
+          <h3>📱 如何让孩子放下手机</h3>
+          <div class="phone-grid">
+            <div class="pcard"><h4>🎯 核心</h4><ul><li><strong>帮他自律，不是管制</strong></li><li>理解成瘾机制</li><li>番茄工作法</li><li>家长：提醒→支持→旁观</li></ul></div>
+            <div class="pcard danger"><h4>⛔ 最忌讳</h4><ul><li class="no">❌ 高三翻聊天记录</li><li class="no">❌ "都要高考了还玩"</li><li class="no">❌ 指望没收解决问题</li></ul></div>
+            <div class="pcard"><h4>✅ 有效</h4><ul><li>手机Downtime功能</li><li>看屏幕时间报告</li><li>Forest专注APP</li><li>周末保留放松时间</li></ul></div>
+            <div class="pcard"><h4>🔄 严重了</h4><ul><li>让他自己看屏幕时间截图</li><li>"实验周"减到30min</li><li>自己控制不了找咨询</li></ul></div>
+          </div>
+          <div class="speech-bubble"><h4>💬 话术</h4><div class="tb">"你看一下这周的手机使用报告——每天平均4.5小时。我不说你，你自己判断。"</div><div class="tb">"高三压力大，手机是你的解压方式。那学习时放客厅，休息时随便看，行吗？"</div></div>
+        </div>
+
+        <div class="habit-comic">
+          <h3>🔧 习惯养成工具箱</h3>
+          <div class="hgrid">
+            <div class="hcard doh"><h4>❌ 坏习惯改正</h4>
+              <div class="hitem"><div class="hi-name">拖延/摆烂 <span class="badge fix">改正</span></div><div class="hi-method"><strong>5秒法则+微习惯：</strong>数5-4-3-2-1立刻开始。只做<strong>2分钟</strong>（"只做2分钟，不想做就停"）。<strong>大脑的阻力只存在于一开始。</strong>微习惯绕过"要努力"的压力。</div></div>
+              <div class="hitem"><div class="hi-name">假努力熬夜 <span class="badge fix">改正</span></div><div class="hi-method"><strong>效率优先法：</strong>记录真正专注的时间，不是坐在桌前的时间。3个深度番茄钟 > 3h低效耗时间。"我宁愿你高效学2h去打球，也不愿你耗4h什么都没进脑子。"</div></div>
+              <div class="hitem"><div class="hi-name">饮食作息不规律 <span class="badge fix">改正</span></div><div class="hi-method"><strong>结构化自由：</strong>不管吃什么，管三餐时间。不管几点睡，管睡前1h不看屏幕。<strong>提供结构不是规则</strong>——孩子会在结构里找到自己的节奏。</div></div>
+            </div>
+            <div class="hcard keep"><h4>✅ 好习惯保持</h4>
+              <div class="hitem"><div class="hi-name">自主学习/时间规划 <span class="badge ok">保持</span></div><div class="hi-method"><strong>子弹笔记简化版：</strong>每天三部分——①今天要做的事（≤5件）②实际完成的事 ③1个反思。<strong>可视化进步</strong>让孩子看到每天都在推进。高考状元共同特征不是智商，是<strong>有自己的时间管理体系。</strong></div></div>
+              <div class="hitem"><div class="hi-name">费曼学习法 <span class="badge ok">保持</span></div><div class="hi-method"><strong>"讲给我听"法：</strong>让孩子把今天的知识点讲给你听。能用简单的话讲明白=真懂了。每周讲3次每次5min。你假装不懂让他当小老师，<strong>巩固知识+增强自信。</strong></div></div>
+              <div class="hitem"><div class="hi-name">运动习惯 <span class="badge ok">保持</span></div><div class="hi-method"><strong>绑定不可谈判时间：</strong>每周固定2次运动（周六打球、周三跑步），像课程表一样不可取消。规律运动的青少年高考成绩普遍<strong>高5-10%</strong>——运动改善情绪、注意力和睡眠。</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-comic">
+          <div class="quote-card">
+            <div class="qt">自律是解决人生问题最主要的工具，也是消除人生痛苦最重要的方法</div>
+            <div class="qa">—— M·斯科特·派克 · 美国心理学家，《少有人走的路》</div>
+            <div class="qe"><strong>📖 实例解读：</strong>斯坦福棉花糖实验追踪数十年：4岁时能延迟满足的孩子，高中SAT成绩平均高出210分，成年后成就和幸福感更高。<strong>好消息：延迟满足能力可以后天培养。</strong>高中阶段是孩子从"他律"走向"自律"的关键转型期。家长最重要的工作是——<strong>创造让孩子练习自我管理的环境，给他选择的自由，也让他承担选择的后果。</strong></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Install Banner -->
+<div class="install-banner" id="installBanner">
+  <span class="ibi">🌱</span>
+  <div class="ibt"><strong>安装「成长坐标」</strong>添加到手机桌面随时看</div>
+  <button class="ibb" id="installBtn">安装</button>
+  <button class="ibx" id="installClose">✕</button>
+</div>
+
+<div class="footer">🌱 成长坐标 · 罗重阳 编撰 · 分阶段育儿漫画导航站</div>
+
+<!-- Sticky Nav -->
+<div class="sticky-nav" id="stickyNav">
+  <button class="sn-c3" onclick="scrollToStage('c3')">🌿 学前<span class="sn-age">3-6岁</span></button>
+  <button class="sn-c6" onclick="scrollToStage('c6')">🌳 小学<span class="sn-age">6-12岁</span></button>
+  <button class="sn-c12" onclick="scrollToStage('c12')">🔥 初中<span class="sn-age">12-15岁</span></button>
+  <button class="sn-c15" onclick="scrollToStage('c15')">🌟 高中<span class="sn-age">15-18岁</span></button>
+</div>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  function toggle(el) {
+    el.classList.toggle('open');
+    const id = el.id;
+    if (id) {
+      const set = JSON.parse(localStorage.getItem('gc_open') || '[]');
+      const idx = set.indexOf(id);
+      if (el.classList.contains('open')) { if (idx === -1) set.push(id); }
+      else { if (idx !== -1) set.splice(idx, 1); }
+      localStorage.setItem('gc_open', JSON.stringify(set));
+    }
+  }
+  (function() {
+    try {
+      const set = JSON.parse(localStorage.getItem('gc_open') || '[]');
+      set.forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('open'); });
+      if (set.length === 0) {
+        const f = document.querySelector('.comic-stage');
+        if (f) f.classList.add('open');
+      }
+    } catch(e) {}
+  })();
+  const slider = document.getElementById('ageSlider');
+  const display = document.getElementById('ageDisplay');
+  if (slider && display) {
+    const colors = ['c3','c3','c3','c3','c6','c6','c6','c6','c6','c6','c12','c12','c12','c12','c15','c15','c15','c15'];
+    const ids = ['c3','c3','c3','c3','c6','c6','c6','c6','c6','c6','c12','c12','c12','c12','c15','c15','c15','c15'];
+    slider.addEventListener('input', function() {
+      const a = parseInt(this.value);
+      display.textContent = a;
+      display.className = 'age-show ' + colors[a-3];
+    });
+    slider.addEventListener('change', function() {
+      const el = document.getElementById(ids[parseInt(this.value)-3]);
+      if (el) { el.classList.add('open'); el.scrollIntoView({ behavior:'smooth', block:'center' }); }
+    });
+  }
+  let deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); deferredPrompt = e;
+    if (!localStorage.getItem('gc_install_dismiss')) {
+      setTimeout(() => document.getElementById('installBanner').classList.add('show'), 2000);
+    }
+  });
+  document.getElementById('installBtn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const r = await deferredPrompt.userChoice;
+      if (r.outcome === 'accepted') { document.getElementById('installBanner').classList.remove('show'); localStorage.setItem('gc_install_dismiss','1'); }
+      deferredPrompt = null;
+    }
+  });
+  document.getElementById('installClose').addEventListener('click', () => {
+    document.getElementById('installBanner').classList.remove('show');
+    localStorage.setItem('gc_install_dismiss','1');
+  });
+
+  /* ===== Sticky Nav + Back to Top ===== */
+  function scrollToStage(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.add('open');
+    const set = JSON.parse(localStorage.getItem('gc_open') || '[]');
+    if (set.indexOf(id) === -1) { set.push(id); localStorage.setItem('gc_open', JSON.stringify(set)); }
+    setTimeout(() => el.scrollIntoView({ behavior:'smooth', block:'start' }), 50);
+  }
+
+  const stickyNav = document.getElementById('stickyNav');
+  const backTop = document.getElementById('backTop');
+  const stages = document.querySelectorAll('.comic-stage');
+  let ticking = false;
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(() => {
+        const y = window.scrollY;
+        const headerH = document.querySelector('.comic-header').offsetHeight - 60;
+        stickyNav.classList.toggle('show', y > headerH);
+        backTop.classList.toggle('show', y > window.innerHeight);
+
+        // Highlight current stage
+        let currentId = null;
+        stages.forEach(s => {
+          const rect = s.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.4 && rect.bottom > window.innerHeight * 0.2) {
+            currentId = s.id;
+          }
+          s.classList.remove('highlight');
+        });
+        if (currentId) {
+          document.getElementById(currentId).classList.add('highlight');
+          // Highlight nav button
+          document.querySelectorAll('.sticky-nav button').forEach(b => {
+            b.style.background = b.getAttribute('onclick')?.includes(currentId) ? '#ffeb3b' : 'white';
+          });
+        }
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+</script>
+</body>
+</html>

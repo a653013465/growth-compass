@@ -1,0 +1,23 @@
+{
+  "name": "成长坐标 - 3-18岁育儿导航",
+  "short_name": "成长坐标",
+  "description": "分阶段育儿指南，不盲从，不焦虑。每个年龄有每个年龄该做的事。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff9e6",
+  "theme_color": "#ff6b35",
+  "categories": ["education", "parenting", "lifestyle"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
